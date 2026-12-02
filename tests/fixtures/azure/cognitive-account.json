@@ -1,0 +1,8 @@
+{
+  "id": "/subscriptions/sub-1/resourceGroups/rg-ai/providers/Microsoft.CognitiveServices/accounts/openai-prod",
+  "name": "openai-prod",
+  "location": "eastus",
+  "properties": {
+    "customSubDomainName": "openai-prod"
+  }
+}

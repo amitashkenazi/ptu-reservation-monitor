@@ -1,0 +1,101 @@
+name: CLI checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            target: aarch64-apple-darwin
+            binary: ptu
+            extension: tar.gz
+          - os: macos-15-intel
+            target: x86_64-apple-darwin
+            binary: ptu
+            extension: tar.gz
+          - os: windows-2022
+            target: x86_64-pc-windows-msvc
+            binary: ptu.exe
+            extension: zip
+    runs-on: ${{ matrix.os }}
+    env:
+      MACOSX_DEPLOYMENT_TARGET: '13.0'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+        with:
+          components: clippy, rustfmt
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
+        with:
+          key: ${{ matrix.target }}
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --locked --workspace --all-targets --target "${{ matrix.target }}" -- -D warnings
+      - run: cargo test --locked --workspace --target "${{ matrix.target }}"
+      - name: Verify native Azure CLI launcher without credentials
+        run: cargo test --locked -p ptu-azure --target "${{ matrix.target }}" installed_azure_cli_returns_version -- --ignored
+      - run: python scripts/test-audit.py && python scripts/test-delivery.py
+      - run: cargo build --locked --release -p ptu-cli --target "${{ matrix.target }}"
+      - name: Package native customer binary
+        run: python scripts/package.py --target "${{ matrix.target }}" --binary "target/${{ matrix.target }}/release/${{ matrix.binary }}"
+      - name: Exercise packaged reports without Azure CLI or Node
+        env:
+          TARGET: ${{ matrix.target }}
+          EXTENSION: ${{ matrix.extension }}
+        run: |
+          VERSION=$(python -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["workspace"]["package"]["version"])')
+          python scripts/smoke-release.py "dist/ptu-reservation-monitor-${VERSION}-${TARGET}.${EXTENSION}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: binaries-${{ matrix.target }}
+          path: |
+            dist/*.tar.gz
+            dist/*.zip
+            dist/*.sha256
+          if-no-files-found: error
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
+      - run: cargo install cargo-audit --version 0.22.2 --locked
+      - name: Audit locked dependencies
+        run: python3 scripts/audit-dependencies.py > cargo-audit.json
+      - name: Scan source for secrets
+        if: always()
+        uses: aquasecurity/trivy-action@8f28faec26515256b6d22074d1d2a8986f4cbd87
+        with:
+          version: v0.76.1
+          scan-type: fs
+          scanners: secret
+          scan-ref: .
+          skip-dirs: target,dist
+          exit-code: '1'
+          format: json
+          output: secret-scan.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: security-audits
+          path: |
+            cargo-audit.json
+            secret-scan.json
+          if-no-files-found: error

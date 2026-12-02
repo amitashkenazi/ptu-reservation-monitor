@@ -1,0 +1,77 @@
+[
+  {
+    "name": "mixed recorded terms and normalized region",
+    "hours": 730,
+    "rateOverrides": {},
+    "deployments": [
+      {"id":"mixed","region":"EAST-US","sku":"ProvisionedManaged","model":"GPT-4o","deployedPtu":100,"coveredPtu":60,"coverageStatus":"partial","reservationAllocations":[{"term":" Monthly ","allocatedPtu":20},{"term":"P1Y","allocatedPtu":30},{"term":"unknown","allocatedPtu":10}]}
+    ],
+    "expected": {"knownPtu":90,"coveredPtu":50,"uncoveredPtu":40,"unknownPtu":0,"missingPricePtu":0,"unpricedCoveredPtu":10,"baselineCost":131400,"currentCost":71410,"existingSavings":59990,"potentialSavings":48680,"optimizedCost":22730,"monthlySavings":46960,"yearlySavings":48680,"monthlyCommitment":11440,"yearlyCommitment":116640}
+  },
+  {
+    "name": "unknown coverage takes precedence and unsupported prices are excluded",
+    "hours": 730,
+    "rateOverrides": {},
+    "deployments": [
+      {"id":"unknown","region":"unknown","sku":"ProvisionedManaged","model":"deepseek-r1","deployedPtu":15,"coveredPtu":0,"coverageStatus":"unknown","reservationAllocations":[]},
+      {"id":"region","region":"unknown","sku":"ProvisionedManaged","model":"gpt-4o","deployedPtu":10,"coveredPtu":0,"coverageStatus":"uncovered","reservationAllocations":[]},
+      {"id":"model","region":"eastus","sku":"ProvisionedManaged","model":"deepseek-r1","deployedPtu":12,"coveredPtu":0,"coverageStatus":"uncovered","reservationAllocations":[]},
+      {"id":"sku","region":"eastus","sku":"Other","model":"gpt-4o","deployedPtu":8,"coveredPtu":0,"coverageStatus":"uncovered","reservationAllocations":[]},
+      {"id":"model-boundary","region":"eastus","sku":"ProvisionedManaged","model":"o10","deployedPtu":8,"coveredPtu":0,"coverageStatus":"uncovered","reservationAllocations":[]}
+    ],
+    "expected": {"knownPtu":0,"coveredPtu":0,"uncoveredPtu":0,"unknownPtu":15,"missingPricePtu":38,"unpricedCoveredPtu":0,"baselineCost":0,"currentCost":0,"existingSavings":0,"potentialSavings":0,"optimizedCost":0,"monthlySavings":0,"yearlySavings":0,"monthlyCommitment":0,"yearlyCommitment":0}
+  },
+  {
+    "name": "missing allocation terms do not hide uncovered scenarios",
+    "hours": 730,
+    "rateOverrides": {},
+    "deployments": [
+      {"id":"no-allocation","region":"East US","sku":"ProvisionedManaged","model":"o1","deployedPtu":15,"coveredPtu":10,"coverageStatus":"partial","reservationAllocations":[]}
+    ],
+    "expected": {"knownPtu":5,"coveredPtu":0,"uncoveredPtu":5,"unknownPtu":0,"missingPricePtu":0,"unpricedCoveredPtu":10,"baselineCost":7300,"currentCost":7300,"existingSavings":0,"potentialSavings":6085,"optimizedCost":1215,"monthlySavings":5870,"yearlySavings":6085,"monthlyCommitment":1430,"yearlyCommitment":14580}
+  },
+  {
+    "name": "edited rates and fractional hours preserve precision",
+    "hours": 1.5,
+    "rateOverrides": {"regional-us":{"hourly":0.125,"monthly":36.5,"yearly":219}},
+    "deployments": [
+      {"id":"edited","region":"eastus","sku":"ProvisionedManaged","model":"o3-mini","deployedPtu":10,"coveredPtu":4,"coverageStatus":"partial","reservationAllocations":[{"term":"1 month","allocatedPtu":2},{"term":"annual","allocatedPtu":2}]}
+    ],
+    "expected": {"knownPtu":10,"coveredPtu":4,"uncoveredPtu":6,"unknownPtu":0,"missingPricePtu":0,"unpricedCoveredPtu":0,"baselineCost":1.875,"currentCost":1.35,"existingSavings":0.525,"potentialSavings":0.9,"optimizedCost":0.45,"monthlySavings":0.675,"yearlySavings":0.9,"monthlyCommitment":219,"yearlyCommitment":1314}
+  },
+  {
+    "name": "expensive reservations do not invent additional savings",
+    "hours": 730,
+    "rateOverrides": {"regional-us":{"hourly":1,"monthly":1460,"yearly":26280}},
+    "deployments": [
+      {"id":"expensive","region":"eastus","sku":"ProvisionedManaged","model":"gpt-4o","deployedPtu":5,"coveredPtu":2,"coverageStatus":"partial","reservationAllocations":[{"term":"p1m","allocatedPtu":1},{"term":"1 year","allocatedPtu":1}]}
+    ],
+    "expected": {"knownPtu":5,"coveredPtu":2,"uncoveredPtu":3,"unknownPtu":0,"missingPricePtu":0,"unpricedCoveredPtu":0,"baselineCost":3650,"currentCost":5840,"existingSavings":-2190,"potentialSavings":0,"optimizedCost":5840,"monthlySavings":0,"yearlySavings":0,"monthlyCommitment":4380,"yearlyCommitment":78840}
+  },
+  {
+    "name": "allocations are clamped and unknown terms do not consume priced capacity",
+    "hours": 730,
+    "rateOverrides": {},
+    "deployments": [
+      {"id":"clamped","region":"eastus","sku":"ProvisionedManaged","model":"gpt-4o","deployedPtu":3,"coveredPtu":8,"coverageStatus":"covered","reservationAllocations":[{"term":"P3Y","allocatedPtu":2},{"term":"p1m","allocatedPtu":99},{"term":"yearly","allocatedPtu":99}]}
+    ],
+    "expected": {"knownPtu":3,"coveredPtu":3,"uncoveredPtu":0,"unknownPtu":0,"missingPricePtu":0,"unpricedCoveredPtu":0,"baselineCost":4380,"currentCost":858,"existingSavings":3522,"potentialSavings":0,"optimizedCost":858,"monthlySavings":0,"yearlySavings":0,"monthlyCommitment":0,"yearlyCommitment":0}
+  },
+  {
+    "name": "global and international data zone use their own cards",
+    "hours": 730,
+    "rateOverrides": {},
+    "deployments": [
+      {"id":"global","region":"UK South","sku":"GlobalProvisionedManaged","model":"o9","deployedPtu":2,"coveredPtu":1,"coverageStatus":"partial","reservationAllocations":[{"term":"yearly","allocatedPtu":1}]},
+      {"id":"datazone","region":"swedencentral","sku":"DataZoneProvisionedManaged","model":"gpt-4","deployedPtu":2,"coveredPtu":1,"coverageStatus":"partial","reservationAllocations":[{"term":"monthly","allocatedPtu":1}]}
+    ],
+    "expected": {"knownPtu":4,"coveredPtu":2,"uncoveredPtu":2,"unknownPtu":0,"missingPricePtu":0,"unpricedCoveredPtu":0,"baselineCost":3212,"currentCost":2139,"existingSavings":1073,"potentialSavings":1120,"optimizedCost":1019,"monthlySavings":1034,"yearlySavings":1120,"monthlyCommitment":572,"yearlyCommitment":5832}
+  },
+  {
+    "name": "empty inventory",
+    "hours": 8784,
+    "rateOverrides": {},
+    "deployments": [],
+    "expected": {"knownPtu":0,"coveredPtu":0,"uncoveredPtu":0,"unknownPtu":0,"missingPricePtu":0,"unpricedCoveredPtu":0,"baselineCost":0,"currentCost":0,"existingSavings":0,"potentialSavings":0,"optimizedCost":0,"monthlySavings":0,"yearlySavings":0,"monthlyCommitment":0,"yearlyCommitment":0}
+  }
+]

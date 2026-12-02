@@ -1,0 +1,14 @@
+{
+  "Name": "PTU Subscription Metadata Reader",
+  "IsCustom": true,
+  "Description": "Read subscription metadata for Azure CLI discovery. No resource inventory or resource changes.",
+  "Actions": [
+    "Microsoft.Resources/subscriptions/read"
+  ],
+  "NotActions": [],
+  "DataActions": [],
+  "NotDataActions": [],
+  "AssignableScopes": [
+    "/subscriptions/<subscription-id>"
+  ]
+}

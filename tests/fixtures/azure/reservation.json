@@ -1,0 +1,25 @@
+{
+  "id": "/providers/Microsoft.Capacity/reservationOrders/o1/reservations/r1",
+  "name": "r1",
+  "sku": {
+    "name": "ProvisionedManaged"
+  },
+  "properties": {
+    "quantity": "100",
+    "provisioningState": "Succeeded",
+    "location": "eastus",
+    "reservedResourceType": "OpenAIPTU",
+    "appliedScopeType": "Single",
+    "appliedScopes": [
+      "/subscriptions/sub-1/resourceGroups/rg-ai"
+    ],
+    "reservedResourceProperties": {
+      "model": "gpt-4o",
+      "modelVersion": "2024-08-06"
+    },
+    "benefit": "Reservation",
+    "term": "P1Y",
+    "utilization": 0.72,
+    "expiryDateTime": "2027-01-01T00:00:00Z"
+  }
+}

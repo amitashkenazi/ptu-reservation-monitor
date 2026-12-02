@@ -1,0 +1,51 @@
+{
+  "source": {
+    "url": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+    "verifiedOn": "2026-10-19",
+    "currency": "USD",
+    "description": "USD per PTU: hourly consumption, total one-month commitment, total one-year commitment. Transcribed from the official Provisioned table's data-amount attributes, not token prices. This is a dated snapshot, not a live price lookup."
+  },
+  "rateCards": [
+    {
+      "id": "regional-us", "label": "Regional / US", "sku": "ProvisionedManaged",
+      "regions": ["East US", "East US 2", "North Central US", "South Central US", "West US", "West US 3"],
+      "hourly": 2, "monthly": 286, "yearly": 2916
+    },
+    {
+      "id": "regional-au-in", "label": "Regional / Australia East, South India", "sku": "ProvisionedManaged",
+      "regions": ["Australia East", "South India"], "hourly": 2.28, "monthly": 326, "yearly": 3324
+    },
+    {
+      "id": "regional-236", "label": "Regional / Canada, Germany, Italy, Poland, Sweden and others", "sku": "ProvisionedManaged",
+      "regions": ["Canada Central", "Canada East", "Germany West Central", "Italy North", "Poland Central", "South Africa North", "Sweden Central", "Switzerland North", "UAE North"],
+      "hourly": 2.36, "monthly": 338, "yearly": 3444
+    },
+    {
+      "id": "regional-jp-kr", "label": "Regional / Japan East, Korea Central", "sku": "ProvisionedManaged",
+      "regions": ["Japan East", "Korea Central"], "hourly": 2.46, "monthly": 352, "yearly": 3588
+    },
+    {
+      "id": "regional-fr-no-uk", "label": "Regional / France Central, Norway East, UK South", "sku": "ProvisionedManaged",
+      "regions": ["France Central", "Norway East", "UK South"], "hourly": 2.54, "monthly": 363, "yearly": 3708
+    },
+    {
+      "id": "regional-272", "label": "Regional / North Europe, West Europe, Brazil South, Southeast Asia", "sku": "ProvisionedManaged",
+      "regions": ["North Europe", "West Europe", "Brazil South", "Southeast Asia"], "hourly": 2.72, "monthly": 389, "yearly": 3972
+    },
+    {
+      "id": "global", "label": "Global", "sku": "GlobalProvisionedManaged",
+      "regions": ["East US", "East US 2", "North Central US", "South Central US", "West US", "West US 3", "Australia East", "Brazil South", "Canada Central", "Canada East", "Central India", "East Asia", "France Central", "Germany West Central", "Italy North", "Japan East", "Japan West", "Korea Central", "North Europe", "Norway East", "Poland Central", "South Africa North", "Southeast Asia", "South India", "Sweden Central", "Switzerland North", "UAE North", "UK South", "West Europe"],
+      "hourly": 1, "monthly": 260, "yearly": 2652
+    },
+    {
+      "id": "datazone-us", "label": "Data Zone / US", "sku": "DataZoneProvisionedManaged",
+      "regions": ["East US", "East US 2", "North Central US", "South Central US", "West US", "West US 3", "Central US"],
+      "hourly": 1.1, "monthly": 286, "yearly": 2916
+    },
+    {
+      "id": "datazone-international", "label": "Data Zone / international", "sku": "DataZoneProvisionedManaged",
+      "regions": ["Australia East", "Central India", "East Asia", "France Central", "Germany West Central", "Italy North", "Japan East", "Japan West", "Korea Central", "North Europe", "Poland Central", "Southeast Asia", "South India", "Spain Central", "Sweden Central", "Switzerland North", "West Europe"],
+      "hourly": 1.2, "monthly": 312, "yearly": 3180
+    }
+  ]
+}

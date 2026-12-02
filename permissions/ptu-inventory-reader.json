@@ -1,0 +1,16 @@
+{
+  "Name": "PTU Inventory Reader",
+  "IsCustom": true,
+  "Description": "Read Cognitive Services account/deployment inventory and Azure Monitor utilization metrics. No resource changes, key access, or inference.",
+  "Actions": [
+    "Microsoft.CognitiveServices/accounts/read",
+    "Microsoft.CognitiveServices/accounts/deployments/read",
+    "Microsoft.Insights/metrics/read"
+  ],
+  "NotActions": [],
+  "DataActions": [],
+  "NotDataActions": [],
+  "AssignableScopes": [
+    "/subscriptions/<subscription-id>"
+  ]
+}

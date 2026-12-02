@@ -1,0 +1,16 @@
+{
+  "id": "/subscriptions/sub-1/resourceGroups/rg-ai/providers/Microsoft.CognitiveServices/accounts/openai-prod/deployments/chat",
+  "name": "chat",
+  "sku": {
+    "name": "ProvisionedManaged",
+    "capacity": 50
+  },
+  "properties": {
+    "model": {
+      "format": "OpenAI",
+      "name": "gpt-4o",
+      "version": "2024-08-06"
+    },
+    "provisioningState": "Succeeded"
+  }
+}

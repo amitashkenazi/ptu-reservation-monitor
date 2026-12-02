@@ -1,0 +1,38 @@
+name: Release native CLI
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    needs: checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          pattern: binaries-*
+          merge-multiple: true
+          path: dist
+      - name: Verify complete native release and write checksums
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: python scripts/release-manifest.py dist --tag "$RELEASE_TAG"
+      - name: Publish only checked archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: gh release create "$RELEASE_TAG" dist/*.tar.gz dist/*.zip dist/*.sha256 dist/SHA256SUMS --verify-tag --generate-notes --title "PTU Reservation Monitor $RELEASE_TAG"

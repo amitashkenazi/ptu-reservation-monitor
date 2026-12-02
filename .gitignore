@@ -1,0 +1,39 @@
+# Build and release artifacts
+/target/
+/dist/
+**/*.rs.bk
+
+# Local snapshots and generated reports
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.html
+!crates/ptu-cli/src/report/theme.html
+/report.json
+/deployments.csv
+
+# Local credentials and environment configuration
+.env
+.env.*
+!.env.example
+.azure/
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Editor, operating-system, and Python cache files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+__pycache__/
+*.py[cod]
+
+# Local audit output
+/cargo-audit.json
+/secret-scan.json

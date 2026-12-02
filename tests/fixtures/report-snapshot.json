@@ -1,0 +1,54 @@
+{
+  "id": "00000000-0000-4000-8000-000000000001",
+  "collectedAt": "2026-01-02T03:04:05+00:00",
+  "tenantId": "synthetic-tenant",
+  "subscriptions": [{"id": "synthetic-subscription", "name": "Synthetic customer"}],
+  "deployments": [
+    {
+      "id": "synthetic-deployment",
+      "name": "Synthetic production <script>untrusted</script>",
+      "accountId": "synthetic-account",
+      "accountName": "synthetic-aoai",
+      "scope": {"subscriptionId": "synthetic-subscription", "resourceGroup": "synthetic-rg"},
+      "region": "eastus",
+      "sku": "ProvisionedManaged",
+      "capacity": 100,
+      "model": "gpt-4",
+      "provisioningState": "Succeeded",
+      "createdAt": "2026-01-01T00:00:00+00:00"
+    }
+  ],
+  "reservations": [
+    {
+      "id": "synthetic-reservation",
+      "orderId": "synthetic-order",
+      "name": "Synthetic reserved capacity",
+      "reservedResourceType": "OpenAIPTU",
+      "appliedScopeType": "shared",
+      "appliedScopes": [],
+      "region": "eastus",
+      "sku": "ProvisionedManaged",
+      "model": "gpt-4",
+      "quantity": 60,
+      "term": "P1M",
+      "status": "Succeeded"
+    }
+  ],
+  "errors": [],
+  "coverage": {
+    "allocations": [
+      {"reservationId": "synthetic-reservation", "deploymentId": "synthetic-deployment", "quantity": 60}
+    ],
+    "deployments": [
+      {"deploymentId": "synthetic-deployment", "state": "partial", "required": 100, "covered": 60, "uncovered": 40}
+    ],
+    "reservations": [
+      {"reservationId": "synthetic-reservation", "quantity": 60, "allocated": 60, "remaining": 0}
+    ],
+    "evidence": [],
+    "totalRequired": 100,
+    "totalCovered": 60,
+    "totalUncovered": 40,
+    "unknownDeployments": 0
+  }
+}
