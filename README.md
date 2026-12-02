@@ -58,18 +58,24 @@ warn about this unsigned executable; follow your organization's approval policy.
 The [Microsoft Visual C++ x64 runtime](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist)
 may be required if Windows reports a missing runtime DLL.
 
-## Sign in and generate a report
+## Sign in and generate a report: discovery mode
+
+**No tenant ID required.** The interactive discovery guide lists accessible
+tenants and subscriptions from your Azure CLI login so you can select them
+without looking up or entering their IDs.
 
 Install [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) and
 sign in as a customer-approved identity with read access:
 
 ```bash
-az login --tenant <tenant-id>
+az login
 ./ptu analyze
 ```
 
-On Windows, run `.\ptu.exe analyze` after `az login --tenant <tenant-id>`.
+On Windows, run `.\ptu.exe analyze` after `az login`.
 Use an ordinary interactive terminal, not redirected input, for the guide.
+If you are already signed in, just run `./ptu analyze`. To sign in to a specific
+tenant instead, optionally use `az login --tenant <tenant-id>`.
 
 The guide selects a tenant and enabled subscriptions, offers reservation-order
 discovery or explicit order IDs or inventory-only mode, and requires final
